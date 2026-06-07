@@ -50,19 +50,12 @@ export function ShareRecap({ journey }: ShareRecapProps) {
 
   return (
     <div className="space-y-4">
-      <Card
-        ref={cardRef}
-        className="overflow-hidden"
-        style={{
-          background: `linear-gradient(145deg, white 0%, ${journey.themeColor}15 50%, ${journey.themeColor}25 100%)`,
-          borderColor: `${journey.themeColor}30`,
-        }}
-      >
-        <CardContent className="p-8 text-center">
-          <p className="mb-1 text-sm font-medium text-stone-400">Linya</p>
+      <Card ref={cardRef} className="overflow-hidden">
+        <CardContent className="p-8 text-center !pl-14">
+          <p className="journal-date mb-1">Linya · completed entry</p>
           <div className="mb-2 text-3xl">{journey.icon}</div>
-          <h2 className="text-2xl font-bold text-stone-900">{journey.title}</h2>
-          <p className="mt-1 text-sm text-stone-500">{journey.goalText}</p>
+          <h2 className="font-display text-2xl font-bold text-ink">{journey.title}</h2>
+          <p className="mt-1 text-sm text-ink-muted">{journey.goalText}</p>
 
           <div className="my-6">
             <JourneyLine
@@ -78,18 +71,18 @@ export function ShareRecap({ journey }: ShareRecapProps) {
           </p>
 
           {finalReflection && (
-            <blockquote className="mt-4 border-l-2 border-amber-300 pl-4 text-left text-sm italic text-stone-600">
+            <blockquote className="mt-4 border-l-2 border-accent/40 pl-4 text-left text-sm italic text-ink-muted">
               &ldquo;{finalReflection.body.split("\n\n")[0]?.replace("Where I started: ", "")}&rdquo;
             </blockquote>
           )}
 
-          <div className="mt-6 flex justify-center gap-6 text-xs text-stone-500">
+          <div className="social-muted mt-6 flex justify-center gap-6 text-xs">
             <span>{cheerers.length} Cheerers</span>
             <span>{journeyIntertwines.length} Intertwines</span>
             <span>{getJourneyDuration(journey)}</span>
           </div>
 
-          <p className="mt-4 text-xs text-stone-400">Every change has a story.</p>
+          <p className="mt-4 text-xs text-ink-faint">Every change has a story.</p>
         </CardContent>
       </Card>
 

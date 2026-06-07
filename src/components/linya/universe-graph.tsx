@@ -35,12 +35,13 @@ export function UniverseGraph() {
       position: { x: 300, y: 200 },
       data: { label: "You" },
       style: {
-        background: "#fef3c7",
-        border: "2px solid #f59e0b",
+        background: "#f4efe4",
+        border: "2px solid #8b3a2a",
         borderRadius: 999,
         padding: "12px 20px",
         fontWeight: 600,
         fontSize: 14,
+        color: "#2a2318",
       },
     });
 
@@ -92,11 +93,12 @@ export function UniverseGraph() {
         position: { x, y },
         data: { label: user.name },
         style: {
-          background: "#fff",
-          border: "2px solid #e7e5e4",
+          background: "#ebe4d4",
+          border: "2px solid #d9d0be",
           borderRadius: 999,
           padding: "8px 16px",
           fontSize: 12,
+          color: "#5c4f42",
         },
       });
 
@@ -112,8 +114,8 @@ export function UniverseGraph() {
             source: int.journeyId,
             target: userId,
             label: int.reasonLabel,
-            labelStyle: { fontSize: 10, fill: "#78716c" },
-            style: { stroke: "#d6d3d1", strokeWidth: 1.5, strokeDasharray: "4 4" },
+            labelStyle: { fontSize: 10, fill: "#8a7f72" },
+            style: { stroke: "#9a8b7a", strokeWidth: 1.5, strokeDasharray: "4 4" },
           });
         });
     });
@@ -127,7 +129,7 @@ export function UniverseGraph() {
   const onInit = useCallback(() => {}, []);
 
   return (
-    <div className="h-[420px] w-full overflow-hidden rounded-2xl border border-stone-200/60 bg-white/50">
+    <div className="journal-page h-[420px] w-full overflow-hidden rounded-sm">
       <ReactFlow
         nodes={nodes}
         edges={edges}
@@ -139,7 +141,7 @@ export function UniverseGraph() {
         minZoom={0.4}
         maxZoom={1.5}
       >
-        <Background color="#e7e5e4" gap={20} />
+        <Background color="#d9d0be" gap={24} />
         <Controls showInteractive={false} />
       </ReactFlow>
     </div>

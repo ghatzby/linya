@@ -33,17 +33,17 @@ export default function PublicProfilePage({
       <div className="mb-8 flex items-start gap-4">
         <UserAvatar user={user} size="lg" />
         <div>
-          <h1 className="font-display text-2xl font-bold text-stone-900">
+          <h1 className="font-display text-2xl font-bold text-ink">
             {user.name}
           </h1>
-          <p className="text-sm text-stone-400">@{user.username}</p>
-          <p className="mt-2 text-sm text-stone-600">{user.bio}</p>
+          <p className="text-sm text-ink-faint">@{user.username}</p>
+          <p className="mt-2 text-sm text-ink-muted">{user.bio}</p>
         </div>
       </div>
 
       {featured && (
         <section className="mb-8">
-          <h2 className="mb-4 font-display text-lg font-semibold text-stone-800">
+          <h2 className="mb-4 font-display text-lg font-semibold text-ink">
             Featured Journey
           </h2>
           <JourneyCard journey={featured} showCreator={false} />
@@ -52,7 +52,7 @@ export default function PublicProfilePage({
 
       {active.length > 0 && (
         <section className="mb-8">
-          <h2 className="mb-4 font-display text-lg font-semibold text-stone-800">
+          <h2 className="mb-4 font-display text-lg font-semibold text-ink">
             Active Journeys
           </h2>
           <div className="space-y-4">
@@ -65,7 +65,7 @@ export default function PublicProfilePage({
 
       {completed.length > 0 && (
         <section className="mb-8">
-          <h2 className="mb-4 font-display text-lg font-semibold text-stone-800">
+          <h2 className="mb-4 font-display text-lg font-semibold text-ink">
             Completed Journeys
           </h2>
           <div className="space-y-4">
@@ -78,7 +78,7 @@ export default function PublicProfilePage({
 
       {!user.hideTouchedJourneys && touched.length > 0 && (
         <section>
-          <h2 className="mb-4 font-display text-lg font-semibold text-stone-800">
+          <h2 className="mb-4 font-display text-lg font-semibold text-ink">
             Journeys I Touched
           </h2>
           <div className="space-y-4">

@@ -9,14 +9,16 @@ export default function LoginPage() {
   return (
     <div className="app-gradient flex min-h-screen flex-col items-center justify-center px-4">
       <div className="mb-8 text-center">
-        <LinyaLogo size="lg" className="justify-center" />
-        <p className="mt-2 text-sm text-stone-500">Every change has a story.</p>
+        <LinyaLogo size="lg" onDark />
+        <p className="mt-2 font-display text-sm italic text-paper-aged/70">
+          Every change has a story.
+        </p>
       </div>
 
-      <Card className="w-full max-w-sm">
-        <CardContent className="p-6">
-          <h1 className="mb-1 text-xl font-semibold text-stone-900">Welcome back</h1>
-          <p className="mb-6 text-sm text-stone-500">
+      <Card className="w-full max-w-sm rounded-sm">
+        <CardContent className="p-6 !pl-14">
+          <h1 className="mb-1 font-display text-xl font-semibold text-ink">Welcome back</h1>
+          <p className="mb-6 text-sm text-ink-faint">
             Auth is a placeholder for MVP. Continue as Ghatz.
           </p>
 
@@ -34,9 +36,9 @@ export default function LoginPage() {
             </Link>
           </div>
 
-          <p className="mt-4 text-center text-xs text-stone-400">
+          <p className="mt-4 text-center text-xs text-ink-faint">
             No account?{" "}
-            <Link href="/home" className="text-amber-600 hover:underline">
+            <Link href="/home" className="text-accent hover:underline">
               Start exploring
             </Link>
           </p>

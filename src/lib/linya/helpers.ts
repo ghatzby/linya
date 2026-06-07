@@ -35,15 +35,15 @@ export function getStepTypeLabel(type: StepType): string {
 
 export function getStepTypeColor(type: StepType): string {
   const colors: Record<StepType, string> = {
-    beginning: "#94a3b8",
-    normal: "#64748b",
-    big: "#6366f1",
-    milestone: "#f59e0b",
-    setback: "#ef4444",
-    restart: "#22c55e",
-    pivot: "#a855f7",
-    breakthrough: "#ec4899",
-    final_reflection: "#0ea5e9",
+    beginning: "#8a7f72",
+    normal: "#5c4f42",
+    big: "#6b4c35",
+    milestone: "#8b6914",
+    setback: "#9b3b30",
+    restart: "#4a6b4a",
+    pivot: "#5c4a6b",
+    breakthrough: "#8b3a5a",
+    final_reflection: "#2c4a6e",
   };
   return colors[type];
 }

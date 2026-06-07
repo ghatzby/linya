@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Heart, Sparkles } from "lucide-react";
+import { Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -53,7 +53,7 @@ export function CheerPicker({ stepId, allowCustom = false, variant = "step" }: C
       </Button>
 
       {cheererNames.length > 0 && (
-        <p className="mt-2 text-xs text-stone-500">
+        <p className="social-muted mt-2 text-xs">
           {formatCheerers(cheererNames)}
         </p>
       )}
@@ -62,7 +62,7 @@ export function CheerPicker({ stepId, allowCustom = false, variant = "step" }: C
         <DialogContent className="max-w-sm">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              <Sparkles className="h-5 w-5 text-amber-500" />
+              <Heart className="h-4 w-4 text-accent" />
               Send a Cheer
             </DialogTitle>
           </DialogHeader>
@@ -78,8 +78,8 @@ export function CheerPicker({ stepId, allowCustom = false, variant = "step" }: C
               </Button>
             ))}
             {allowCustom && (
-              <div className="mt-2 space-y-2 border-t border-stone-100 pt-3">
-                <p className="text-xs text-stone-500">Write your own Cheer</p>
+              <div className="mt-2 space-y-2 border-t border-paper-shadow pt-3">
+                <p className="social-muted text-xs">Write your own Cheer</p>
                 <Input
                   placeholder="Your words of support..."
                   value={customText}
@@ -117,7 +117,7 @@ export function CheerJourneyButton({ journeyId }: CheerJourneyButtonProps) {
       onClick={() => (cheering ? uncheerJourney(journeyId) : cheerJourney(journeyId))}
       className="gap-2"
     >
-      <Heart className={`h-4 w-4 ${cheering ? "fill-rose-500 text-rose-500" : ""}`} />
+      <Heart className={`h-4 w-4 ${cheering ? "fill-accent text-accent" : ""}`} />
       {cheering ? "Cheering" : "Cheer this Journey"}
     </Button>
   );

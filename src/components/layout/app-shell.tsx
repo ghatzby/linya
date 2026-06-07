@@ -52,7 +52,7 @@ export function AppShell({ children, user, householdName }: AppShellProps) {
       <header className="sticky top-0 z-40 border-b border-white/40 bg-white/50 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <Link href="/dashboard" className="flex items-center gap-2.5 group">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-rose-500 to-violet-500 shadow-lg shadow-rose-500/20 transition-transform group-hover:scale-105">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-accent to-accent-warm shadow-lg shadow-black/20 transition-transform group-hover:scale-105">
               <Heart className="h-4 w-4 text-white fill-white" />
             </div>
             <div>
@@ -96,7 +96,7 @@ export function AppShell({ children, user, householdName }: AppShellProps) {
                 Add Date
               </Link>
             </Button>
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-rose-400 to-violet-400 text-xs font-semibold text-white">
+            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-xs font-semibold text-white">
               {initials}
             </div>
             <button
@@ -136,7 +136,7 @@ export function AppShell({ children, user, householdName }: AppShellProps) {
 
       <Link
         href="/dates/new"
-        className="fixed bottom-6 right-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-r from-rose-500 to-violet-500 text-white shadow-xl shadow-rose-500/30 transition-transform hover:scale-105 active:scale-95 sm:hidden"
+        className="fixed bottom-6 right-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-r from-accent to-accent-warm text-white shadow-xl shadow-black/25 transition-transform hover:scale-105 active:scale-95 sm:hidden"
       >
         <Plus className="h-6 w-6" />
       </Link>

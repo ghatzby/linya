@@ -55,7 +55,7 @@ function StepMarker({
       {showBubbles && step.title && !compact && (
         <div
           className={cn(
-            "absolute bottom-full mb-2 max-w-[120px] rounded-xl bg-white/90 px-2.5 py-1.5 text-center text-[10px] leading-tight text-stone-600 shadow-sm backdrop-blur-sm",
+            "absolute bottom-full mb-2 max-w-[120px] rounded-sm border border-paper-shadow bg-paper px-2.5 py-1.5 text-center font-display text-[10px] italic leading-tight text-ink-muted shadow-sm",
             index % 2 === 0 ? "-top-10" : "top-8"
           )}
         >
@@ -97,7 +97,7 @@ function StepMarker({
         <span className="text-base" style={{ color }}>✦</span>
       ) : step.type === "beginning" ? (
         <div
-          className="rounded-full border-2 bg-white"
+          className="rounded-full border-2 bg-paper"
           style={{ width: size + 4, height: size + 4, borderColor: themeColor }}
         />
       ) : (
@@ -113,7 +113,7 @@ function StepMarker({
             const user = getUser(int.toUserId);
             if (!user) return null;
             return (
-              <div key={int.id} className="ring-1 ring-white rounded-full">
+              <div key={int.id} className="ring-1 ring-paper rounded-full">
                 <UserAvatar user={user} size="xs" />
               </div>
             );
@@ -158,7 +158,7 @@ export function JourneyLine({
       >
         <span
           className={cn(
-            "shrink-0 font-semibold text-stone-400",
+            "shrink-0 font-display italic text-ink-faint",
             compact ? "text-[10px] mr-1" : "text-xs mr-2"
           )}
         >
@@ -187,8 +187,8 @@ export function JourneyLine({
                           : `M 0 ${compact ? 8 : 12} L ${compact ? 24 : 40} ${compact ? 8 : 12}`
                     }
                     stroke={themeColor}
-                    strokeWidth={compact ? 1.5 : 2}
-                    strokeOpacity={0.4}
+                    strokeWidth={compact ? 1.5 : 2.5}
+                    strokeOpacity={0.65}
                     fill="none"
                     strokeLinecap="round"
                   />
@@ -227,7 +227,7 @@ export function JourneyLine({
 
         <span
           className={cn(
-            "shrink-0 font-semibold",
+            "shrink-0 font-display font-semibold italic",
             compact ? "text-[10px] ml-1" : "text-xs ml-2"
           )}
           style={{ color: themeColor }}

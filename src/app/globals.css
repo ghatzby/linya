@@ -2,44 +2,150 @@
 @import "@xyflow/react/dist/style.css";
 
 :root {
-  --background: #faf8f5;
-  --foreground: #292524;
-  --gradient-start: #fff7ed;
-  --gradient-mid: #fdf4ff;
-  --gradient-end: #eff6ff;
+  --leather: #2e2619;
+  --leather-mid: #3d3426;
+  --leather-light: #524636;
+  --paper: #f4efe4;
+  --paper-aged: #ebe4d4;
+  --paper-shadow: #d9d0be;
+  --ink: #2a2318;
+  --ink-muted: #5c4f42;
+  --ink-faint: #8a7f72;
+  --accent: #8b3a2a;
+  --accent-warm: #a65d3f;
+  --margin-line: rgba(180, 110, 95, 0.38);
+  --rule-line: rgba(92, 79, 66, 0.12);
+  --social: #7a6f63;
+  --background: var(--paper);
+  --foreground: var(--ink);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-leather: var(--leather);
+  --color-leather-mid: var(--leather-mid);
+  --color-leather-light: var(--leather-light);
+  --color-paper: var(--paper);
+  --color-paper-aged: var(--paper-aged);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-accent: var(--accent);
+  --color-accent-warm: var(--accent-warm);
+  --color-social: var(--social);
   --font-sans: var(--font-dm-sans);
-  --font-serif: var(--font-fraunces);
+  --font-serif: var(--font-crimson);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--leather);
+  color: var(--ink);
   font-family: var(--font-dm-sans), system-ui, sans-serif;
 }
 
 .font-display {
-  font-family: var(--font-fraunces), Georgia, serif;
+  font-family: var(--font-crimson), Georgia, "Times New Roman", serif;
 }
 
+/* Leather binding + paper desk */
 .app-gradient {
-  background: linear-gradient(
-    160deg,
-    var(--gradient-start) 0%,
-    var(--gradient-mid) 40%,
-    var(--gradient-end) 100%
-  );
+  background-color: var(--leather);
+  background-image:
+    radial-gradient(ellipse at 20% 0%, rgba(166, 93, 63, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(0, 0, 0, 0.2) 0%, transparent 45%),
+    linear-gradient(180deg, var(--leather-mid) 0%, var(--leather) 100%);
   min-height: 100vh;
 }
 
+/* Ruled paper with margin line and grain */
+.journal-page {
+  position: relative;
+  background-color: var(--paper);
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(
+      transparent,
+      transparent 27px,
+      var(--rule-line) 27px,
+      var(--rule-line) 28px
+    );
+  background-size: 256px 256px, 100% 28px;
+  border: 1px solid var(--paper-shadow);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 4px 16px rgba(0, 0, 0, 0.18),
+    0 12px 40px rgba(0, 0, 0, 0.12);
+}
+
+.journal-page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 2.75rem;
+  width: 1px;
+  background: var(--margin-line);
+  pointer-events: none;
+}
+
+.journal-page-padded {
+  padding-left: 3.5rem;
+}
+
+/* Alias for existing usage */
 .glass-card {
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  position: relative;
+  background-color: var(--paper);
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(
+      transparent,
+      transparent 27px,
+      var(--rule-line) 27px,
+      var(--rule-line) 28px
+    );
+  background-size: 256px 256px, 100% 28px;
+  border: 1px solid var(--paper-shadow);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.5) inset,
+    0 4px 16px rgba(0, 0, 0, 0.18);
+}
+
+.leather-header {
+  background: linear-gradient(180deg, var(--leather-light) 0%, var(--leather-mid) 100%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.35);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  color: var(--paper-aged);
+}
+
+.leather-nav {
+  background: linear-gradient(0deg, var(--leather) 0%, var(--leather-mid) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.journal-selected {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--paper-shadow)) !important;
+  background-color: color-mix(in srgb, var(--accent) 6%, var(--paper)) !important;
+}
+
+.journal-entry {
+  position: relative;
+  padding-left: 3.5rem;
+}
+
+.journal-date {
+  font-family: var(--font-crimson), Georgia, serif;
+  font-style: italic;
+  font-size: 0.75rem;
+  color: var(--ink-faint);
+  letter-spacing: 0.02em;
+}
+
+.social-muted {
+  color: var(--social);
+  font-size: 0.8125rem;
 }
 
 @keyframes fade-up {

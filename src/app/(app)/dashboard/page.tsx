@@ -38,14 +38,14 @@ export default async function DashboardPage() {
     <div className="space-y-8">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <p className="text-sm font-medium text-rose-500 mb-1 flex items-center gap-1.5">
+          <p className="text-sm font-medium text-accent mb-1 flex items-center gap-1.5">
             <Sparkles className="h-4 w-4" />
             Good to see you
           </p>
-          <h1 className="text-3xl font-bold tracking-tight text-stone-900">
+          <h1 className="text-3xl font-bold tracking-tight text-ink">
             Dashboard
           </h1>
-          <p className="text-stone-500 mt-1">
+          <p className="text-ink-muted mt-1">
             {upcoming.length} upcoming · {thisWeek.length} this week
           </p>
         </div>
@@ -58,7 +58,7 @@ export default async function DashboardPage() {
       </div>
 
       {nextUp && (
-        <Card className="overflow-hidden border-0 bg-gradient-to-br from-rose-500 to-violet-500 text-white shadow-xl shadow-rose-500/20">
+        <Card className="overflow-hidden border-0 bg-gradient-to-br from-accent to-accent-warm text-white shadow-xl shadow-black/20">
           <CardContent className="p-6 sm:p-8">
             <p className="text-sm text-white/80 font-medium mb-2">Coming up next</p>
             <h2 className="text-2xl font-bold">{nextUp.date.title}</h2>
@@ -87,12 +87,12 @@ export default async function DashboardPage() {
       <div className="grid sm:grid-cols-3 gap-4">
         <Card>
           <CardContent className="p-5 flex items-center gap-4">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-rose-100">
-              <CalendarClock className="h-6 w-6 text-rose-500" />
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-paper-aged">
+              <CalendarClock className="h-6 w-6 text-accent" />
             </div>
             <div>
-              <p className="text-2xl font-bold text-stone-900">{thisWeek.length}</p>
-              <p className="text-sm text-stone-500">This week</p>
+              <p className="text-2xl font-bold text-ink">{thisWeek.length}</p>
+              <p className="text-sm text-ink-muted">This week</p>
             </div>
           </CardContent>
         </Card>
@@ -102,8 +102,8 @@ export default async function DashboardPage() {
               <CalendarClock className="h-6 w-6 text-violet-500" />
             </div>
             <div>
-              <p className="text-2xl font-bold text-stone-900">{thisMonth.length}</p>
-              <p className="text-sm text-stone-500">This month</p>
+              <p className="text-2xl font-bold text-ink">{thisMonth.length}</p>
+              <p className="text-sm text-ink-muted">This month</p>
             </div>
           </CardContent>
         </Card>
@@ -113,8 +113,8 @@ export default async function DashboardPage() {
               <CheckCircle2 className="h-6 w-6 text-emerald-500" />
             </div>
             <div>
-              <p className="text-2xl font-bold text-stone-900">{completed.length}</p>
-              <p className="text-sm text-stone-500">Completed</p>
+              <p className="text-2xl font-bold text-ink">{completed.length}</p>
+              <p className="text-sm text-ink-muted">Completed</p>
             </div>
           </CardContent>
         </Card>
@@ -123,8 +123,8 @@ export default async function DashboardPage() {
       {overdue.length > 0 && (
         <section>
           <div className="flex items-center gap-2 mb-4">
-            <AlertCircle className="h-5 w-5 text-amber-500" />
-            <h2 className="text-lg font-semibold text-stone-900">Overdue</h2>
+            <AlertCircle className="h-5 w-5 text-accent" />
+            <h2 className="text-lg font-semibold text-ink">Overdue</h2>
           </div>
           <div className="grid gap-3">
             {overdue.map((date, i) => (
@@ -135,13 +135,13 @@ export default async function DashboardPage() {
       )}
 
       <section>
-        <h2 className="text-lg font-semibold text-stone-900 mb-4">
+        <h2 className="text-lg font-semibold text-ink mb-4">
           Upcoming dates
         </h2>
         {upcoming.length === 0 ? (
           <Card>
             <CardContent className="p-8 text-center">
-              <p className="text-stone-500 mb-4">No upcoming dates yet.</p>
+              <p className="text-ink-muted mb-4">No upcoming dates yet.</p>
               <Button asChild>
                 <Link href="/dates/new">Add your first date</Link>
               </Button>
@@ -163,7 +163,7 @@ export default async function DashboardPage() {
 
       {completed.length > 0 && (
         <section>
-          <h2 className="text-lg font-semibold text-stone-900 mb-4">
+          <h2 className="text-lg font-semibold text-ink mb-4">
             Recently completed
           </h2>
           <div className="grid gap-3 sm:grid-cols-2">

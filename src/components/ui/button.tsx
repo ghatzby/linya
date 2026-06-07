@@ -4,25 +4,25 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400/50 disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
   {
     variants: {
       variant: {
         default:
-          "bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-lg shadow-amber-500/20 hover:shadow-xl hover:shadow-amber-500/30 hover:brightness-105 active:scale-[0.98]",
+          "bg-accent text-paper-aged shadow-md shadow-black/20 hover:bg-accent-warm active:scale-[0.98] border border-black/10",
         secondary:
-          "bg-white/80 text-stone-700 border border-stone-200/80 backdrop-blur-sm hover:bg-white hover:border-stone-300 shadow-sm",
+          "bg-paper text-ink-muted border border-paper-shadow hover:bg-paper-aged hover:text-ink shadow-sm",
         ghost:
-          "text-stone-600 hover:bg-stone-100/80 hover:text-stone-900",
+          "text-ink-muted hover:bg-paper-aged/60 hover:text-ink",
         destructive:
-          "bg-red-500 text-white hover:bg-red-600 shadow-sm",
+          "bg-red-800 text-paper-aged hover:bg-red-900 shadow-sm border border-black/10",
         outline:
-          "border border-stone-200 bg-transparent hover:bg-stone-50 text-stone-700",
+          "border border-paper-shadow bg-transparent hover:bg-paper-aged text-ink-muted",
       },
       size: {
         default: "h-11 px-5 py-2",
-        sm: "h-9 rounded-lg px-3 text-xs",
-        lg: "h-12 rounded-xl px-8 text-base",
+        sm: "h-9 rounded-md px-3 text-xs",
+        lg: "h-12 rounded-md px-8 text-base",
         icon: "h-10 w-10",
       },
     },

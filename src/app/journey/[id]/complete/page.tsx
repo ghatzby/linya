@@ -70,11 +70,11 @@ export default function CompleteJourneyPage({
     return (
       <div className="app-gradient min-h-screen px-4 py-8">
         <div className="mx-auto max-w-lg text-center">
-          <Sparkles className="mx-auto h-10 w-10 text-amber-500" />
-          <h1 className="mt-4 font-display text-3xl font-bold text-stone-900">
+          <Sparkles className="mx-auto h-10 w-10 text-accent" />
+          <h1 className="mt-4 font-display text-3xl font-bold text-ink">
             You reached the End.
           </h1>
-          <p className="mt-2 text-stone-500">{journey.title}</p>
+          <p className="mt-2 text-ink-muted">{journey.title}</p>
           <div className="mt-8">
             <ShareRecap journey={completedJourney} />
           </div>
@@ -101,10 +101,10 @@ export default function CompleteJourneyPage({
     return (
       <div className="app-gradient min-h-screen px-4 py-8">
         <div className="mx-auto max-w-lg">
-          <h1 className="font-display text-2xl font-bold text-stone-900">
+          <h1 className="font-display text-2xl font-bold text-ink">
             Final Reflection
           </h1>
-          <p className="mt-1 text-sm text-stone-500">
+          <p className="mt-1 text-sm text-ink-muted">
             Optional but encouraged — capture what this Journey meant.
           </p>
 
@@ -149,11 +149,11 @@ export default function CompleteJourneyPage({
   return (
     <div className="app-gradient min-h-screen px-4 py-8">
       <div className="mx-auto max-w-lg text-center">
-        <PartyPopper className="mx-auto h-12 w-12 text-amber-500" />
-        <h1 className="mt-4 font-display text-3xl font-bold text-stone-900">
+        <PartyPopper className="mx-auto h-12 w-12 text-accent" />
+        <h1 className="mt-4 font-display text-3xl font-bold text-ink">
           You reached the End.
         </h1>
-        <p className="mt-2 text-lg text-stone-600">{journey.title}</p>
+        <p className="mt-2 text-lg text-ink-muted">{journey.title}</p>
 
         <Card className="mt-8 text-left">
           <CardContent className="grid grid-cols-2 gap-4 p-6">
@@ -171,14 +171,14 @@ export default function CompleteJourneyPage({
               { label: "People thanked", value: thanked.length },
             ].map((stat) => (
               <div key={stat.label}>
-                <p className="text-2xl font-bold text-stone-800">{stat.value}</p>
-                <p className="text-xs text-stone-400">{stat.label}</p>
+                <p className="text-2xl font-bold text-ink">{stat.value}</p>
+                <p className="text-xs text-ink-faint">{stat.label}</p>
               </div>
             ))}
           </CardContent>
         </Card>
 
-        <p className="mt-8 text-stone-600">
+        <p className="mt-8 text-ink-muted">
           Would you like to add a Final Reflection?
         </p>
 

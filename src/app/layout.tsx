@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans, Fraunces } from "next/font/google";
+import { Crimson_Pro, DM_Sans } from "next/font/google";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -7,15 +7,16 @@ const dmSans = DM_Sans({
   subsets: ["latin"],
 });
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const crimson = Crimson_Pro({
+  variable: "--font-crimson",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
   title: "Linya — Every change has a story.",
   description:
-    "A warm social journey app where people create measurable personal journeys from Beg to End, receive Cheers, and show how their lives Intertwine.",
+    "A warm journal for personal journeys. Write your line from Beg to End, add Steps along the way, and let others witness your story.",
 };
 
 export default function RootLayout({
@@ -26,7 +27,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${dmSans.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${dmSans.variable} ${crimson.variable} h-full antialiased`}
     >
       <body className="min-h-full font-sans">{children}</body>
     </html>

@@ -105,8 +105,8 @@ export default function AddStepPage({
       </header>
 
       <main className="mx-auto max-w-lg px-4 pb-12">
-        <h1 className="font-display text-2xl font-bold text-stone-900">Add Step</h1>
-        <p className="mt-1 text-sm text-stone-500">{journey.title}</p>
+        <h1 className="font-display text-2xl font-bold text-ink">Add Step</h1>
+        <p className="mt-1 text-sm text-ink-muted">{journey.title}</p>
 
         <Card className="mt-6">
           <CardContent className="space-y-5 p-6">
@@ -141,8 +141,8 @@ export default function AddStepPage({
                     className={cn(
                       "rounded-full border px-3 py-1 text-xs capitalize",
                       stepType === t
-                        ? "border-amber-300 bg-amber-50 text-amber-800"
-                        : "border-stone-200 text-stone-600"
+                        ? "journal-selected border"
+                        : "border-paper-shadow text-ink-muted"
                     )}
                   >
                     {t.replace("_", " ")}
@@ -152,17 +152,17 @@ export default function AddStepPage({
             </div>
 
             <div className="flex gap-3">
-              <button className="flex flex-1 flex-col items-center gap-2 rounded-xl border border-dashed border-stone-200 p-4 text-stone-400">
+              <button className="flex flex-1 flex-col items-center gap-2 rounded-sm border border-dashed border-paper-shadow p-4 text-ink-faint">
                 <Image className="h-6 w-6" />
                 <span className="text-xs">Add photo</span>
               </button>
-              <button className="flex flex-1 flex-col items-center gap-2 rounded-xl border border-dashed border-stone-200 p-4 text-stone-400">
+              <button className="flex flex-1 flex-col items-center gap-2 rounded-sm border border-dashed border-paper-shadow p-4 text-ink-faint">
                 <Video className="h-6 w-6" />
                 <span className="text-xs">Add video</span>
               </button>
             </div>
 
-            <div className="rounded-xl bg-stone-50 p-4">
+            <div className="rounded-sm bg-stone-50 p-4">
               <label className="flex items-center gap-3">
                 <input
                   type="checkbox"
@@ -170,7 +170,7 @@ export default function AddStepPage({
                   onChange={(e) => setUpdateProgress(e.target.checked)}
                   className="rounded"
                 />
-                <span className="text-sm font-medium text-stone-700">
+                <span className="text-sm font-medium text-ink-muted">
                   Update progress?
                 </span>
               </label>
@@ -183,7 +183,7 @@ export default function AddStepPage({
                     value={metricValue}
                     onChange={(e) => setMetricValue(Number(e.target.value))}
                   />
-                  <p className="mt-1 text-xs text-stone-400">
+                  <p className="mt-1 text-xs text-ink-faint">
                     Target: {journey.metricTargetValue} {journey.metricUnit}
                   </p>
                 </div>
@@ -204,7 +204,7 @@ export default function AddStepPage({
                   {pendingThanks.map((t, i) => {
                     const user = users.find((u) => u.id === t.userId);
                     return (
-                      <p key={i} className="text-xs text-stone-500">
+                      <p key={i} className="text-xs text-ink-muted">
                         {user?.name} — {t.reason}
                       </p>
                     );
@@ -240,8 +240,8 @@ export default function AddStepPage({
                     className={cn(
                       "w-full rounded-lg border p-2 text-left text-sm",
                       thankUserId === u.id
-                        ? "border-amber-300 bg-amber-50"
-                        : "border-stone-200"
+                        ? "journal-selected border"
+                        : "border-paper-shadow"
                     )}
                   >
                     {u.name}
@@ -259,8 +259,8 @@ export default function AddStepPage({
                     className={cn(
                       "rounded-full border px-2.5 py-1 text-xs",
                       thankReason === r
-                        ? "border-amber-300 bg-amber-50"
-                        : "border-stone-200"
+                        ? "journal-selected border"
+                        : "border-paper-shadow"
                     )}
                   >
                     {r}

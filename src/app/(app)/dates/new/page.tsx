@@ -16,10 +16,10 @@ export default async function NewDatePage() {
   return (
     <div className="max-w-2xl mx-auto space-y-6">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight text-stone-900">
+        <h1 className="text-3xl font-bold tracking-tight text-ink">
           Add Important Date
         </h1>
-        <p className="text-stone-500 mt-1">
+        <p className="text-ink-muted mt-1">
           Track a birthday, anniversary, or any occasion that matters.
         </p>
       </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Sparkles, X } from "lucide-react";
+import { Feather, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useLinyaStore } from "@/store/linya-store";
@@ -19,24 +19,24 @@ export function GratitudeBanner() {
   const fromUser = getUser(request.fromUserId);
 
   return (
-    <Card className="mb-6 border-amber-200/60 bg-gradient-to-r from-amber-50/80 to-rose-50/80">
-      <CardContent className="p-4">
+    <Card className="mb-6 border-dashed border-paper-shadow/80 bg-paper-aged/40 shadow-sm">
+      <CardContent className="p-4 !pl-14">
         <div className="flex items-start justify-between gap-3">
           <div className="flex gap-3">
-            <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" />
+            <Feather className="social-muted mt-0.5 h-4 w-4 shrink-0" />
             <div>
-              <p className="font-medium text-stone-800">
+              <p className="social-muted text-xs uppercase tracking-wide">From the margin</p>
+              <p className="mt-1 font-display text-ink">
                 {fromUser?.name} thanked you in a Step
               </p>
-              <p className="mt-0.5 text-sm text-stone-500">
+              <p className="mt-0.5 text-sm text-ink-faint">
                 Reason: {request.reasonLabel}
               </p>
               {request.note && (
-                <p className="mt-1 text-sm italic text-stone-600">
+                <p className="mt-2 border-l-2 border-accent/30 pl-3 text-sm italic text-ink-muted">
                   &ldquo;{request.note}&rdquo;
                 </p>
               )}
-              <p className="mt-2 text-sm text-stone-600">Accept gratitude?</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <Button
                   size="sm"
@@ -63,7 +63,7 @@ export function GratitudeBanner() {
           </div>
           <button
             onClick={() => setDismissed((d) => [...d, request.id])}
-            className="text-stone-400 hover:text-stone-600"
+            className="text-ink-faint hover:text-ink-muted"
             aria-label="Dismiss"
           >
             <X className="h-4 w-4" />

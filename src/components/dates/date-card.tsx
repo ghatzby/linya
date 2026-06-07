@@ -50,7 +50,7 @@ export function DateCard({ date, nextOccurrence, index = 0 }: DateCardProps) {
                     {STATUS_LABELS[date.status]}
                   </Badge>
                 </div>
-                <h3 className="text-base font-semibold text-stone-900 truncate group-hover:text-rose-600 transition-colors">
+                <h3 className="text-base font-semibold text-stone-900 truncate group-hover:text-accent transition-colors">
                   {date.title}
                 </h3>
                 {date.recipient && (
@@ -62,7 +62,7 @@ export function DateCard({ date, nextOccurrence, index = 0 }: DateCardProps) {
               </div>
               <div className="text-right shrink-0">
                 <div className="flex items-center gap-1.5 text-sm font-medium text-stone-700">
-                  <Calendar className="h-3.5 w-3.5 text-rose-400" />
+                  <Calendar className="h-3.5 w-3.5 text-accent/70" />
                   {displayDate}
                 </div>
                 {date.recurrence !== "none" && (

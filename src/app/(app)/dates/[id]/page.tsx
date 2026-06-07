@@ -76,11 +76,11 @@ export default async function DateDetailPage({ params }: PageProps) {
               {STATUS_LABELS[importantDate.status]}
             </Badge>
           </div>
-          <h1 className="text-3xl font-bold tracking-tight text-stone-900">
+          <h1 className="text-3xl font-bold tracking-tight text-ink">
             {importantDate.title}
           </h1>
           {importantDate.recipient && (
-            <p className="text-stone-500 mt-1 flex items-center gap-1.5">
+            <p className="text-ink-muted mt-1 flex items-center gap-1.5">
               <User className="h-4 w-4" />
               {importantDate.recipient}
             </p>
@@ -101,10 +101,10 @@ export default async function DateDetailPage({ params }: PageProps) {
               <Calendar className="h-6 w-6 text-rose-500" />
             </div>
             <div>
-              <p className="text-lg font-semibold text-stone-900">
+              <p className="text-lg font-semibold text-ink">
                 {format(nextOccurrence, "EEEE, MMMM d, yyyy")}
               </p>
-              <p className="text-sm text-stone-500">
+              <p className="text-sm text-ink-muted">
                 {RECURRENCE_LABELS[importantDate.recurrence]}
                 {days >= 0 && ` · ${days === 0 ? "Today" : `${days} days away`}`}
               </p>
@@ -113,19 +113,19 @@ export default async function DateDetailPage({ params }: PageProps) {
 
           {importantDate.action_items && (
             <div className="border-t border-stone-100 pt-4 mt-4">
-              <p className="text-sm font-medium text-stone-700 mb-1">What to do</p>
-              <p className="text-stone-600">{importantDate.action_items}</p>
+              <p className="text-sm font-medium text-ink-muted mb-1">What to do</p>
+              <p className="text-ink-muted">{importantDate.action_items}</p>
             </div>
           )}
 
           {importantDate.notes && (
             <div className="border-t border-stone-100 pt-4 mt-4">
-              <p className="text-sm font-medium text-stone-700 mb-1">Notes</p>
-              <p className="text-stone-600 whitespace-pre-wrap">{importantDate.notes}</p>
+              <p className="text-sm font-medium text-ink-muted mb-1">Notes</p>
+              <p className="text-ink-muted whitespace-pre-wrap">{importantDate.notes}</p>
             </div>
           )}
 
-          <p className="text-xs text-stone-400 mt-4 pt-4 border-t border-stone-100">
+          <p className="text-xs text-ink-faint mt-4 pt-4 border-t border-stone-100">
             Added by {creator.full_name || creator.email}
           </p>
         </CardContent>
@@ -144,14 +144,14 @@ export default async function DateDetailPage({ params }: PageProps) {
               {reminders.map((r) => (
                 <li
                   key={r.id}
-                  className="flex items-center gap-3 rounded-xl bg-stone-50 px-4 py-3 text-sm text-stone-700"
+                  className="flex items-center gap-3 rounded-xl bg-stone-50 px-4 py-3 text-sm text-ink-muted"
                 >
                   <span className="h-2 w-2 rounded-full bg-rose-400" />
                   {formatReminder(r)}
                 </li>
               ))}
             </ul>
-            <p className="text-xs text-stone-400 mt-3">
+            <p className="text-xs text-ink-faint mt-3">
               Both household members receive these emails.
             </p>
           </CardContent>

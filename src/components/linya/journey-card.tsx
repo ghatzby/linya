@@ -36,28 +36,24 @@ export function JourneyCard({ journey, showCreator = true, index = 0 }: JourneyC
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.08 }}
     >
-      <Card
-        className="overflow-hidden transition-shadow hover:shadow-md"
-        style={{
-          borderColor: `${journey.themeColor}20`,
-          background: `linear-gradient(135deg, white 0%, ${journey.themeColor}08 100%)`,
-        }}
-      >
-        <CardContent className="p-5">
+      <Card className="overflow-hidden transition-shadow hover:shadow-lg">
+        <CardContent className="p-5 !pl-14">
+          <p className="journal-date mb-2">Entry · {journey.category}</p>
+
           <div className="mb-3 flex items-start justify-between gap-3">
             <div className="min-w-0 flex-1">
               <div className="mb-1 flex items-center gap-2">
                 <span className="text-xl">{journey.icon}</span>
-                <h3 className="truncate text-lg font-semibold text-stone-900">
+                <h3 className="font-display truncate text-lg font-semibold text-ink">
                   {journey.title}
                 </h3>
               </div>
-              <p className="text-sm text-stone-500">{journey.goalText}</p>
+              <p className="text-sm text-ink-muted">{journey.goalText}</p>
             </div>
             {showCreator && creator && (
-              <div className="flex shrink-0 items-center gap-1.5">
+              <div className="social-muted flex shrink-0 items-center gap-1.5">
                 <UserAvatar user={creator} size="sm" />
-                <span className="text-xs text-stone-400">{creator.name}</span>
+                <span>{creator.name}</span>
               </div>
             )}
           </div>
@@ -71,32 +67,29 @@ export function JourneyCard({ journey, showCreator = true, index = 0 }: JourneyC
             intertwines={journeyIntertwines}
           />
 
-          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-500">
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-muted">
             <span className="font-medium" style={{ color: journey.themeColor }}>
               {journey.progressPercent}% complete
             </span>
             <span>·</span>
             <span>{steps.length} Steps</span>
             {journey.showCheererCount && (
-              <>
-                <span>·</span>
-                <span>{cheerers.length} Cheerers</span>
-              </>
+              <span className="social-muted">· {cheerers.length} witnessing</span>
             )}
           </div>
 
-          <p className="mt-1 text-xs text-stone-400">{formatMetric(journey)}</p>
+          <p className="mt-1 text-xs text-ink-faint">{formatMetric(journey)}</p>
 
           {latestStep && (
-            <p className="mt-3 line-clamp-2 text-sm text-stone-600">
-              <span className="font-medium text-stone-400">Latest Step: </span>
+            <p className="mt-3 line-clamp-2 text-sm text-ink-muted">
+              <span className="journal-date not-italic">Latest — </span>
               &ldquo;{latestStep.title}&rdquo;
             </p>
           )}
 
           <Link href={`/journey/${journey.id}`} className="mt-4 block">
             <Button variant="secondary" size="sm" className="w-full gap-2">
-              View Journey
+              Open entry
               <ArrowRight className="h-3.5 w-3.5" />
             </Button>
           </Link>

@@ -37,13 +37,13 @@ export default function ProfilePage() {
       <div className="mb-8 flex items-start gap-4">
         <UserAvatar user={currentUser} size="lg" />
         <div className="min-w-0 flex-1">
-          <h1 className="font-display text-2xl font-bold text-stone-900">
+          <h1 className="font-display text-2xl font-bold text-ink">
             {currentUser.name}
           </h1>
-          <p className="text-sm text-stone-400">@{currentUser.username}</p>
-          <p className="mt-2 text-sm text-stone-600">{currentUser.bio}</p>
+          <p className="text-sm text-ink-faint">@{currentUser.username}</p>
+          <p className="mt-2 text-sm text-ink-muted">{currentUser.bio}</p>
           {currentUser.showCheererCount && (
-            <p className="mt-1 text-xs text-stone-400">
+            <p className="mt-1 text-xs text-ink-faint">
               {cheererCount} Cheerers across active Journeys
             </p>
           )}
@@ -59,8 +59,8 @@ export default function ProfilePage() {
         ].map((stat) => (
           <Card key={stat.label}>
             <CardContent className="p-4 text-center">
-              <p className="text-2xl font-bold text-stone-800">{stat.value}</p>
-              <p className="text-xs text-stone-400">{stat.label}</p>
+              <p className="text-2xl font-bold text-ink">{stat.value}</p>
+              <p className="text-xs text-ink-faint">{stat.label}</p>
             </CardContent>
           </Card>
         ))}
@@ -68,7 +68,7 @@ export default function ProfilePage() {
 
       {featured && (
         <section className="mb-8">
-          <h2 className="mb-4 font-display text-lg font-semibold text-stone-800">
+          <h2 className="mb-4 font-display text-lg font-semibold text-ink">
             Featured Journey
           </h2>
           <JourneyCard journey={featured} showCreator={false} />
@@ -76,7 +76,7 @@ export default function ProfilePage() {
       )}
 
       <section className="mb-8">
-        <h2 className="mb-4 font-display text-lg font-semibold text-stone-800">
+        <h2 className="mb-4 font-display text-lg font-semibold text-ink">
           Active Journeys
         </h2>
         <div className="space-y-4">
@@ -88,7 +88,7 @@ export default function ProfilePage() {
 
       {completed.length > 0 && (
         <section className="mb-8">
-          <h2 className="mb-4 font-display text-lg font-semibold text-stone-800">
+          <h2 className="mb-4 font-display text-lg font-semibold text-ink">
             Completed Journeys
           </h2>
           <div className="space-y-4">
@@ -101,7 +101,7 @@ export default function ProfilePage() {
 
       {inspired.length > 0 && (
         <section className="mb-8">
-          <h2 className="mb-4 font-display text-lg font-semibold text-stone-800">
+          <h2 className="mb-4 font-display text-lg font-semibold text-ink">
             Journeys I Inspired
           </h2>
           <div className="space-y-4">
@@ -114,7 +114,7 @@ export default function ProfilePage() {
 
       {!currentUser.hideTouchedJourneys && touched.length > 0 && (
         <section className="mb-8">
-          <h2 className="mb-4 font-display text-lg font-semibold text-stone-800">
+          <h2 className="mb-4 font-display text-lg font-semibold text-ink">
             Journeys I Touched
           </h2>
           <div className="space-y-4">

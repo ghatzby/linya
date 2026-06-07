@@ -17,10 +17,10 @@ export default async function CalendarPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight text-stone-900">
+        <h1 className="text-3xl font-bold tracking-tight text-ink">
           Calendar
         </h1>
-        <p className="text-stone-500 mt-1">
+        <p className="text-ink-muted mt-1">
           See all your important dates at a glance.
         </p>
       </div>

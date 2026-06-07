@@ -61,7 +61,7 @@ export function OnboardingForm() {
         <div className="w-full max-w-lg space-y-6">
           <div className="text-center">
             <div className="flex justify-center mb-4">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-rose-500 to-violet-500 shadow-xl shadow-rose-500/25">
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-accent to-accent-warm shadow-xl shadow-black/20">
                 <Heart className="h-7 w-7 text-white fill-white" />
               </div>
             </div>
@@ -79,8 +79,8 @@ export function OnboardingForm() {
                 "glass-card rounded-2xl p-6 text-left transition-all hover:shadow-lg hover:-translate-y-0.5 group"
               )}
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-rose-100 mb-4 group-hover:scale-105 transition-transform">
-                <Home className="h-6 w-6 text-rose-500" />
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-paper-aged mb-4 group-hover:scale-105 transition-transform">
+                <Home className="h-6 w-6 text-accent" />
               </div>
               <h3 className="font-semibold text-stone-900 text-lg">Create a household</h3>
               <p className="text-sm text-stone-500 mt-1">

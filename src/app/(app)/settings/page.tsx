@@ -25,10 +25,10 @@ export default async function SettingsPage() {
   return (
     <div className="max-w-2xl mx-auto space-y-6">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight text-stone-900">
+        <h1 className="text-3xl font-bold tracking-tight text-ink">
           Settings
         </h1>
-        <p className="text-stone-500 mt-1">
+        <p className="text-ink-muted mt-1">
           Manage your household and account.
         </p>
       </div>
@@ -38,12 +38,12 @@ export default async function SettingsPage() {
           <CardTitle>Your profile</CardTitle>
         </CardHeader>
         <CardContent className="space-y-2">
-          <p className="text-sm text-stone-500">Name</p>
-          <p className="font-medium text-stone-900">
+          <p className="text-sm text-ink-muted">Name</p>
+          <p className="font-medium text-ink">
             {(profile as Profile)?.full_name || "—"}
           </p>
-          <p className="text-sm text-stone-500 mt-3">Email</p>
-          <p className="font-medium text-stone-900">{user.email}</p>
+          <p className="text-sm text-ink-muted mt-3">Email</p>
+          <p className="font-medium text-ink">{user.email}</p>
         </CardContent>
       </Card>
 
@@ -57,7 +57,7 @@ export default async function SettingsPage() {
         </CardHeader>
         <CardContent className="space-y-6">
           <div>
-            <p className="text-sm text-stone-500 mb-2">Members ({members.length}/2)</p>
+            <p className="text-sm text-ink-muted mb-2">Members ({members.length}/2)</p>
             <ul className="space-y-2">
               {members.map((m) => (
                 <li
@@ -73,10 +73,10 @@ export default async function SettingsPage() {
                       .toUpperCase()}
                   </div>
                   <div>
-                    <p className="font-medium text-stone-900">
+                    <p className="font-medium text-ink">
                       {m.profile.full_name || m.profile.email}
                     </p>
-                    <p className="text-xs text-stone-400 capitalize">{m.role}</p>
+                    <p className="text-xs text-ink-faint capitalize">{m.role}</p>
                   </div>
                 </li>
               ))}
@@ -85,11 +85,11 @@ export default async function SettingsPage() {
 
           {members.length < 2 && (
             <div>
-              <p className="text-sm text-stone-500 mb-2 flex items-center gap-1.5">
+              <p className="text-sm text-ink-muted mb-2 flex items-center gap-1.5">
                 <Copy className="h-4 w-4" />
                 Invite your partner
               </p>
-              <p className="text-sm text-stone-600 mb-3">
+              <p className="text-sm text-ink-muted mb-3">
                 Share this code so they can join your household during signup or onboarding.
               </p>
               <InviteCodeCopy code={household.invite_code} />

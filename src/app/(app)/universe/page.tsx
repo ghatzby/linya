@@ -22,8 +22,8 @@ export default function UniversePage() {
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-bold text-stone-900">Universe</h1>
-      <p className="mt-1 text-sm text-stone-500">
+      <h1 className="font-display text-2xl font-bold text-ink">Universe</h1>
+      <p className="mt-1 text-sm text-ink-muted">
         See how journeys intertwine.
       </p>
 
@@ -32,11 +32,11 @@ export default function UniversePage() {
       </div>
 
       <section className="mt-8">
-        <h2 className="mb-4 font-display text-lg font-semibold text-stone-800">
+        <h2 className="mb-4 font-display text-lg font-semibold text-ink">
           Your Intertwines
         </h2>
         {myIntertwines.length === 0 ? (
-          <p className="text-sm text-stone-400">
+          <p className="text-sm text-ink-faint">
             Thank someone in a Step to start weaving connections.
           </p>
         ) : (
@@ -59,24 +59,24 @@ export default function UniversePage() {
                   <Card
                     className={
                       selectedId === int.id
-                        ? "border-amber-200 bg-amber-50/50"
+                        ? "journal-selected border"
                         : ""
                     }
                   >
                     <CardContent className="p-4">
-                      <p className="text-sm text-stone-700">
+                      <p className="text-sm text-ink-muted">
                         <span className="font-medium">{fromUser?.name}</span> and{" "}
                         <span className="font-medium">{toUser?.name}</span>{" "}
                         intertwined on Step {stepIndex || "?"} of{" "}
                         <span className="font-medium">{journey?.title}</span>
                       </p>
-                      <p className="mt-1 text-xs text-stone-400">
+                      <p className="mt-1 text-xs text-ink-faint">
                         Reason: {int.reasonLabel} ·{" "}
                         {formatRelativeDate(int.createdAt)}
                       </p>
 
                       {selected?.id === int.id && int.note && (
-                        <p className="mt-2 text-sm italic text-stone-500">
+                        <p className="mt-2 text-sm italic text-ink-muted">
                           &ldquo;{int.note}&rdquo;
                         </p>
                       )}

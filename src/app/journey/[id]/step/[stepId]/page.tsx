@@ -95,31 +95,31 @@ export default function StepDetailPage({
           >
             {getStepTypeLabel(step.type)}
           </Badge>
-          <span className="text-xs text-stone-400">
+          <span className="text-xs text-ink-faint">
             {formatRelativeDate(step.createdAt)}
           </span>
         </div>
 
-        <h1 className="font-display text-2xl font-bold text-stone-900">
+        <h1 className="font-display text-2xl font-bold text-ink">
           {step.title}
         </h1>
 
         {creator && (
           <div className="mt-3 flex items-center gap-2">
             <UserAvatar user={creator} size="sm" />
-            <span className="text-sm text-stone-500">{creator.name}</span>
+            <span className="text-sm text-ink-muted">{creator.name}</span>
           </div>
         )}
 
         <Card className="mt-6">
           <CardContent className="p-6">
-            <p className="whitespace-pre-wrap text-stone-700 leading-relaxed">
+            <p className="whitespace-pre-wrap text-ink-muted leading-relaxed">
               {step.body}
             </p>
 
             {step.progressChanged && step.metricValueAfter !== null && (
               <div
-                className="mt-4 rounded-xl p-3 text-sm"
+                className="mt-4 rounded-sm p-3 text-sm"
                 style={{
                   backgroundColor: `${journey.themeColor}12`,
                   color: journey.themeColor,
@@ -135,7 +135,7 @@ export default function StepDetailPage({
                 {step.mediaUrls.map((url) => (
                   <div
                     key={url}
-                    className="aspect-video rounded-xl bg-stone-100"
+                    className="aspect-video rounded-sm bg-stone-100"
                   />
                 ))}
               </div>
@@ -145,7 +145,7 @@ export default function StepDetailPage({
 
         {intertwines.length > 0 && (
           <section className="mt-6">
-            <h2 className="mb-3 text-sm font-semibold text-stone-700">
+            <h2 className="mb-3 text-sm font-semibold text-ink-muted">
               Intertwined with
             </h2>
             <div className="space-y-2">
@@ -154,7 +154,7 @@ export default function StepDetailPage({
                 return (
                   <div
                     key={int.id}
-                    className="flex items-center gap-3 rounded-xl bg-white/60 p-3"
+                    className="flex items-center gap-3 rounded-sm bg-paper/90 p-3"
                   >
                     {user && <UserAvatar user={user} size="sm" />}
                     <div>
@@ -162,7 +162,7 @@ export default function StepDetailPage({
                         {user?.name} — {int.reasonLabel}
                       </p>
                       {int.note && (
-                        <p className="text-xs text-stone-400">{int.note}</p>
+                        <p className="text-xs text-ink-faint">{int.note}</p>
                       )}
                     </div>
                   </div>
@@ -182,7 +182,7 @@ export default function StepDetailPage({
         {step.allowComments && (
           <section className="mt-8">
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="font-semibold text-stone-800">Comments</h2>
+              <h2 className="font-semibold text-ink">Comments</h2>
               <Button
                 variant="secondary"
                 size="sm"
@@ -195,7 +195,7 @@ export default function StepDetailPage({
             </div>
 
             {comments.length === 0 ? (
-              <p className="text-sm text-stone-400">No comments yet.</p>
+              <p className="text-sm text-ink-faint">No comments yet.</p>
             ) : (
               <div className="space-y-3">
                 {comments.map((c) => {
@@ -203,7 +203,7 @@ export default function StepDetailPage({
                   return (
                     <div
                       key={c.id}
-                      className="rounded-xl bg-white/60 p-4"
+                      className="rounded-sm bg-paper/90 p-4"
                     >
                       <div className="flex items-center gap-2">
                         {author && <UserAvatar user={author} size="xs" />}
@@ -212,7 +212,7 @@ export default function StepDetailPage({
                           {c.type}
                         </Badge>
                       </div>
-                      <p className="mt-2 text-sm text-stone-600">{c.body}</p>
+                      <p className="mt-2 text-sm text-ink-muted">{c.body}</p>
                     </div>
                   );
                 })}
@@ -249,8 +249,8 @@ export default function StepDetailPage({
                   className={cn(
                     "rounded-full border px-3 py-1 text-xs capitalize",
                     commentType === t
-                      ? "border-amber-300 bg-amber-50"
-                      : "border-stone-200"
+                      ? "journal-selected border"
+                      : "border-paper-shadow"
                   )}
                 >
                   {t}
@@ -286,8 +286,8 @@ export default function StepDetailPage({
                     className={cn(
                       "w-full rounded-lg border p-2 text-left text-sm",
                       thankUserId === u.id
-                        ? "border-amber-300 bg-amber-50"
-                        : "border-stone-200"
+                        ? "journal-selected border"
+                        : "border-paper-shadow"
                     )}
                   >
                     {u.name}
@@ -302,8 +302,8 @@ export default function StepDetailPage({
                   className={cn(
                     "rounded-full border px-2.5 py-1 text-xs",
                     thankReason === r
-                      ? "border-amber-300 bg-amber-50"
-                      : "border-stone-200"
+                      ? "journal-selected border"
+                      : "border-paper-shadow"
                   )}
                 >
                   {r}

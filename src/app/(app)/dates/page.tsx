@@ -30,10 +30,10 @@ export default async function DatesPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-stone-900">
+          <h1 className="text-3xl font-bold tracking-tight text-ink">
             Important Dates
           </h1>
-          <p className="text-stone-500 mt-1">
+          <p className="text-ink-muted mt-1">
             {dates.length} occasion{dates.length !== 1 ? "s" : ""} tracked
           </p>
         </div>
@@ -47,7 +47,7 @@ export default async function DatesPage() {
 
       {dates.length === 0 ? (
         <div className="glass-card rounded-2xl p-12 text-center">
-          <p className="text-stone-500 mb-4">
+          <p className="text-ink-muted mb-4">
             No important dates yet. Add birthdays, anniversaries, and more.
           </p>
           <Button asChild>

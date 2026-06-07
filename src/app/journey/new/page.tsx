@@ -104,7 +104,7 @@ export default function CreateJourneyPage() {
           </Button>
         </Link>
         <LinyaLogo size="sm" />
-        <span className="text-xs text-stone-400">
+        <span className="text-xs text-ink-faint">
           {step + 1}/{STEPS.length}
         </span>
       </header>
@@ -112,8 +112,8 @@ export default function CreateJourneyPage() {
       <main className="mx-auto max-w-lg px-4 pb-12">
         {step === 0 && (
           <div className="animate-fade-up text-center">
-            <Sparkles className="mx-auto mb-4 h-8 w-8 text-amber-500" />
-            <p className="font-display text-lg text-stone-600">
+            <Sparkles className="mx-auto mb-4 h-8 w-8 text-accent" />
+            <p className="font-display text-lg text-ink-muted">
               Every change starts with a line.
             </p>
           </div>
@@ -121,7 +121,7 @@ export default function CreateJourneyPage() {
 
         <Card className="mt-6">
           <CardContent className="p-6">
-            <h2 className="mb-6 font-display text-xl font-semibold text-stone-900">
+            <h2 className="mb-6 font-display text-xl font-semibold text-ink">
               {STEPS[step]}
             </h2>
 
@@ -134,7 +134,7 @@ export default function CreateJourneyPage() {
                   onChange={(e) => setTitle(e.target.value)}
                   autoFocus
                 />
-                <p className="text-xs text-stone-400">
+                <p className="text-xs text-ink-faint">
                   This becomes your Journey title.
                 </p>
               </div>
@@ -166,8 +166,8 @@ export default function CreateJourneyPage() {
                       className={cn(
                         "rounded-full border px-3 py-1 text-xs capitalize",
                         metricType === t
-                          ? "border-amber-300 bg-amber-50 text-amber-800"
-                          : "border-stone-200 text-stone-600"
+                          ? "journal-selected border"
+                          : "border-paper-shadow text-ink-muted"
                       )}
                     >
                       {t.replace("_", "/")}
@@ -200,7 +200,7 @@ export default function CreateJourneyPage() {
                     onChange={(e) => setMetricUnit(e.target.value)}
                   />
                 </div>
-                <p className="text-sm text-stone-500">
+                <p className="text-sm text-ink-muted">
                   {metricStart} / {metricTarget} {metricUnit}
                 </p>
               </div>
@@ -215,7 +215,7 @@ export default function CreateJourneyPage() {
                   onChange={(e) => setStartText(e.target.value)}
                   rows={3}
                 />
-                <p className="text-xs text-stone-400">
+                <p className="text-xs text-ink-faint">
                   This creates your Beginning Step automatically.
                 </p>
               </div>
@@ -229,16 +229,16 @@ export default function CreateJourneyPage() {
                     onClick={() => setJourneyType(t)}
                     disabled={t !== "solo"}
                     className={cn(
-                      "rounded-xl border p-4 text-left capitalize transition-colors",
+                      "rounded-sm border p-4 text-left capitalize transition-colors",
                       journeyType === t
-                        ? "border-amber-300 bg-amber-50"
-                        : "border-stone-200",
+                        ? "journal-selected border"
+                        : "border-paper-shadow",
                       t !== "solo" && "opacity-50"
                     )}
                   >
                     <span className="font-medium">{t}</span>
                     {t !== "solo" && (
-                      <span className="ml-2 text-xs text-stone-400">
+                      <span className="ml-2 text-xs text-ink-faint">
                         (coming soon)
                       </span>
                     )}
@@ -254,10 +254,10 @@ export default function CreateJourneyPage() {
                     key={v}
                     onClick={() => setVisibility(v)}
                     className={cn(
-                      "rounded-xl border p-3 text-left capitalize",
+                      "rounded-sm border p-3 text-left capitalize",
                       visibility === v
-                        ? "border-amber-300 bg-amber-50"
-                        : "border-stone-200"
+                        ? "journal-selected border"
+                        : "border-paper-shadow"
                     )}
                   >
                     {v}
@@ -275,8 +275,8 @@ export default function CreateJourneyPage() {
                     className={cn(
                       "rounded-full border px-3 py-1.5 text-xs",
                       vibes.includes(vibe)
-                        ? "border-amber-300 bg-amber-50 text-amber-800"
-                        : "border-stone-200 text-stone-600"
+                        ? "journal-selected border"
+                        : "border-paper-shadow text-ink-muted"
                     )}
                   >
                     {vibe}
@@ -297,8 +297,8 @@ export default function CreateJourneyPage() {
                         className={cn(
                           "rounded-full border px-2.5 py-1 text-xs",
                           category === cat
-                            ? "border-amber-300 bg-amber-50"
-                            : "border-stone-200"
+                            ? "journal-selected border"
+                            : "border-paper-shadow"
                         )}
                       >
                         {cat}
@@ -314,8 +314,8 @@ export default function CreateJourneyPage() {
                         key={ic}
                         onClick={() => setIcon(ic)}
                         className={cn(
-                          "flex h-10 w-10 items-center justify-center rounded-xl border text-xl",
-                          icon === ic ? "border-amber-300 bg-amber-50" : "border-stone-200"
+                          "flex h-10 w-10 items-center justify-center rounded-sm border text-xl",
+                          icon === ic ? "journal-selected border" : "border-paper-shadow"
                         )}
                       >
                         {ic}
@@ -346,11 +346,11 @@ export default function CreateJourneyPage() {
               <div className="space-y-4 text-center">
                 <div className="text-4xl">{icon}</div>
                 <h3 className="font-display text-xl font-semibold">{title}</h3>
-                <p className="text-sm text-stone-500">{goalText}</p>
-                <p className="text-xs text-stone-400">
+                <p className="text-sm text-ink-muted">{goalText}</p>
+                <p className="text-xs text-ink-faint">
                   Beg ──●──── End
                 </p>
-                <p className="text-sm text-stone-600">
+                <p className="text-sm text-ink-muted">
                   Your Beginning Step will be created from your Beg.
                 </p>
               </div>

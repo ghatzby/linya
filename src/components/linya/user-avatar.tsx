@@ -1,27 +1,26 @@
 import Image from "next/image";
-import { getUserInitials } from "@/lib/linya/helpers";
 import { cn } from "@/lib/utils";
 import type { User } from "@/types/linya";
 
+const sizes = {
+  xs: "h-5 w-5",
+  sm: "h-7 w-7",
+  md: "h-10 w-10",
+  lg: "h-14 w-14",
+};
+
 interface UserAvatarProps {
   user: User;
-  size?: "xs" | "sm" | "md" | "lg";
+  size?: keyof typeof sizes;
   className?: string;
 }
-
-const sizeMap = {
-  xs: "h-6 w-6 text-[10px]",
-  sm: "h-8 w-8 text-xs",
-  md: "h-10 w-10 text-sm",
-  lg: "h-14 w-14 text-base",
-};
 
 export function UserAvatar({ user, size = "md", className }: UserAvatarProps) {
   return (
     <div
       className={cn(
-        "relative shrink-0 overflow-hidden rounded-full bg-gradient-to-br from-amber-100 to-rose-100 ring-2 ring-white",
-        sizeMap[size],
+        "relative shrink-0 overflow-hidden rounded-full bg-paper-aged ring-2 ring-paper-shadow",
+        sizes[size],
         className
       )}
     >
@@ -32,7 +31,6 @@ export function UserAvatar({ user, size = "md", className }: UserAvatarProps) {
         className="object-cover"
         unoptimized
       />
-      <span className="sr-only">{getUserInitials(user)}</span>
     </div>
   );
 }

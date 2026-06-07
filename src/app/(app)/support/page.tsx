@@ -20,14 +20,14 @@ export default function SupportPage() {
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-bold text-stone-900">Support</h1>
-      <p className="mt-1 text-sm text-stone-500">
+      <h1 className="font-display text-2xl font-bold text-ink">Support</h1>
+      <p className="mt-1 text-sm text-ink-muted">
         Show up for the journeys you&apos;re cheering.
       </p>
 
       {supportItems.length === 0 ? (
-        <div className="mt-12 rounded-2xl border border-dashed border-stone-200 bg-white/50 p-12 text-center">
-          <p className="text-stone-500">
+        <div className="mt-12 rounded-2xl border border-dashed border-paper-shadow bg-paper-aged/40 p-12 text-center">
+          <p className="text-ink-muted">
             Cheer a Journey to see updates here.
           </p>
           <Link href="/explore" className="mt-4 inline-block">
@@ -49,19 +49,19 @@ export default function SupportPage() {
                   <div className="mb-3 flex items-center gap-2">
                     {creator && <UserAvatar user={creator} size="sm" />}
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm text-stone-500">
-                        <span className="font-medium text-stone-700">
+                      <p className="text-sm text-ink-muted">
+                        <span className="font-medium text-ink-muted">
                           {creator?.name}
                         </span>{" "}
                         added a Step to{" "}
                         <Link
                           href={`/journey/${journey.id}`}
-                          className="font-medium text-amber-700 hover:underline"
+                          className="font-medium text-accent hover:underline"
                         >
                           {journey.title}
                         </Link>
                       </p>
-                      <p className="text-xs text-stone-400">
+                      <p className="text-xs text-ink-faint">
                         {formatRelativeDate(step.createdAt)} ·{" "}
                         {getStepTypeLabel(step.type)}
                       </p>
@@ -69,7 +69,7 @@ export default function SupportPage() {
                   </div>
 
                   <Link href={`/journey/${journey.id}/step/${step.id}`}>
-                    <p className="text-base text-stone-800 hover:text-amber-800">
+                    <p className="text-base text-ink hover:text-accent">
                       &ldquo;{step.body.length > 120 ? `${step.body.slice(0, 120)}…` : step.body}&rdquo;
                     </p>
                   </Link>

@@ -1,32 +1,35 @@
 import { cn } from "@/lib/utils";
 import type { JourneyVibe } from "@/types/linya";
 
-const vibeColors: Record<JourneyVibe, string> = {
-  "Gentle Support": "bg-rose-50 text-rose-700 border-rose-100",
-  "Advice Welcome": "bg-sky-50 text-sky-700 border-sky-100",
-  "Celebrate With Me": "bg-amber-50 text-amber-700 border-amber-100",
-  "Hold Me Accountable": "bg-violet-50 text-violet-700 border-violet-100",
-  "Just Witness": "bg-stone-50 text-stone-600 border-stone-100",
-  "Hard Season": "bg-orange-50 text-orange-700 border-orange-100",
+const vibeStyles: Record<JourneyVibe, string> = {
+  "Gentle Support": "bg-paper-aged text-ink-muted border-paper-shadow",
+  "Advice Welcome": "bg-paper-aged text-accent border-accent/20",
+  "Celebrate With Me": "bg-paper-aged text-accent-warm border-accent-warm/20",
+  "Hold Me Accountable": "bg-paper-aged text-ink border-paper-shadow",
+  "Just Witness": "bg-paper-aged/60 text-ink-faint border-paper-shadow/60",
+  "Hard Season": "bg-paper-aged text-ink-muted border-accent/15",
 };
 
-interface VibeBadgesProps {
+export function VibeBadges({
+  vibes,
+  compact = false,
+  className,
+}: {
   vibes: JourneyVibe[];
-  className?: string;
   compact?: boolean;
-}
-
-export function VibeBadges({ vibes, className, compact }: VibeBadgesProps) {
+  className?: string;
+}) {
   if (vibes.length === 0) return null;
+
   return (
     <div className={cn("flex flex-wrap gap-1.5", className)}>
       {vibes.map((vibe) => (
         <span
           key={vibe}
           className={cn(
-            "inline-flex items-center rounded-full border px-2.5 py-0.5 font-medium",
+            "inline-flex items-center rounded-sm border px-2 py-0.5 font-display italic",
             compact ? "text-[10px]" : "text-xs",
-            vibeColors[vibe]
+            vibeStyles[vibe]
           )}
         >
           {vibe}

@@ -46,10 +46,10 @@ export default function JourneySettingsPage({
       </header>
 
       <main className="mx-auto max-w-lg px-4 pb-12">
-        <h1 className="font-display text-2xl font-bold text-stone-900">
+        <h1 className="font-display text-2xl font-bold text-ink">
           Journey Settings
         </h1>
-        <p className="mt-1 text-sm text-stone-500">{journey.title}</p>
+        <p className="mt-1 text-sm text-ink-muted">{journey.title}</p>
 
         <Card className="mt-6">
           <CardContent className="space-y-6 p-6">
@@ -63,8 +63,8 @@ export default function JourneySettingsPage({
                     className={cn(
                       "rounded-lg border p-2 text-xs capitalize",
                       journey.visibility === v
-                        ? "border-amber-300 bg-amber-50"
-                        : "border-stone-200"
+                        ? "journal-selected border"
+                        : "border-paper-shadow"
                     )}
                   >
                     {v}
@@ -109,8 +109,8 @@ export default function JourneySettingsPage({
                     className={cn(
                       "rounded-full border px-3 py-1 text-xs capitalize",
                       journey.commentPermission === p
-                        ? "border-amber-300 bg-amber-50"
-                        : "border-stone-200"
+                        ? "journal-selected border"
+                        : "border-paper-shadow"
                     )}
                   >
                     {p}
@@ -129,8 +129,8 @@ export default function JourneySettingsPage({
                     className={cn(
                       "rounded-lg border px-4 py-2 text-xs capitalize",
                       journey.adviceSetting === a
-                        ? "border-amber-300 bg-amber-50"
-                        : "border-stone-200"
+                        ? "journal-selected border"
+                        : "border-paper-shadow"
                     )}
                   >
                     {a === "welcome" ? "Advice welcome" : "Advice off"}
@@ -149,8 +149,8 @@ export default function JourneySettingsPage({
                     className={cn(
                       "rounded-lg border px-4 py-2 text-xs capitalize",
                       journey.cheerSetting === c
-                        ? "border-amber-300 bg-amber-50"
-                        : "border-stone-200"
+                        ? "journal-selected border"
+                        : "border-paper-shadow"
                     )}
                   >
                     {c === "preset" ? "Preset only" : "Allow custom Cheers"}
@@ -164,8 +164,8 @@ export default function JourneySettingsPage({
         {cheerers.length > 0 && (
           <Card className="mt-6">
             <CardContent className="p-6">
-              <h2 className="mb-4 font-semibold text-stone-800">Cheerers</h2>
-              <p className="mb-4 text-xs text-stone-400">
+              <h2 className="mb-4 font-semibold text-ink">Cheerers</h2>
+              <p className="mb-4 text-xs text-ink-faint">
                 Removing a Cheerer is quiet — they won&apos;t be notified.
               </p>
               <div className="space-y-2">

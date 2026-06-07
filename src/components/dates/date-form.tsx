@@ -337,7 +337,7 @@ export function DateForm({
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
           <div className="flex items-center gap-2">
-            <Bell className="h-5 w-5 text-rose-400" />
+            <Bell className="h-5 w-5 text-accent/70" />
             <CardTitle>Email reminders</CardTitle>
           </div>
           <Button type="button" variant="secondary" size="sm" onClick={addReminder}>
@@ -360,7 +360,7 @@ export function DateForm({
                     key={pi}
                     type="button"
                     onClick={() => applyPreset(index, pi)}
-                    className="rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-stone-600 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 transition-colors"
+                    className="rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-stone-600 hover:border-accent/30 hover:bg-paper-aged hover:text-accent transition-colors"
                   >
                     {preset.label}
                   </button>

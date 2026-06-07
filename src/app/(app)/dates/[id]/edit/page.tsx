@@ -31,10 +31,10 @@ export default async function EditDatePage({ params }: PageProps) {
   return (
     <div className="max-w-2xl mx-auto space-y-6">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight text-stone-900">
+        <h1 className="text-3xl font-bold tracking-tight text-ink">
           Edit Date
         </h1>
-        <p className="text-stone-500 mt-1">{date.title}</p>
+        <p className="text-ink-muted mt-1">{date.title}</p>
       </div>
       <DateForm
         householdId={household.id}

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LinyaLogo } from "@/components/linya/linya-logo";
 import { JourneyLine } from "@/components/linya/journey-line";
@@ -11,52 +11,52 @@ export default function LandingPage() {
 
   return (
     <div className="app-gradient min-h-screen">
-      <header className="mx-auto flex max-w-5xl items-center justify-between px-6 py-6">
-        <LinyaLogo size="lg" />
-        <Link href="/login">
-          <Button variant="secondary" size="sm">
-            Sign in
-          </Button>
-        </Link>
+      <header className="leather-header">
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-5">
+          <LinyaLogo size="lg" onDark />
+          <Link href="/login">
+            <Button variant="secondary" size="sm" className="border-paper-shadow/40 bg-paper-aged/90">
+              Sign in
+            </Button>
+          </Link>
+        </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-6 pb-20">
-        <section className="py-16 text-center">
-          <p className="animate-fade-up stagger-1 mb-4 inline-flex items-center gap-2 rounded-full bg-amber-50 px-4 py-1.5 text-sm text-amber-700">
-            <Sparkles className="h-4 w-4" />
+      <main className="mx-auto max-w-5xl px-4 pb-20 pt-8 sm:px-6">
+        <section className="journal-page rounded-sm px-6 py-16 text-center journal-page-padded sm:px-10">
+          <p className="animate-fade-up stagger-1 journal-date mb-4 inline-flex items-center gap-2 rounded-sm border border-paper-shadow bg-paper-aged/50 px-4 py-1.5 not-italic">
+            <BookOpen className="h-4 w-4 text-accent" />
             Every change has a story.
           </p>
-          <h1 className="animate-fade-up stagger-2 font-display text-5xl font-bold leading-tight tracking-tight text-stone-900 sm:text-6xl">
+          <h1 className="animate-fade-up stagger-2 font-display text-5xl font-bold leading-tight tracking-tight text-ink sm:text-6xl">
             Your journey,
             <br />
-            <span className="text-amber-600">visible.</span>
+            <span className="text-accent">written.</span>
           </h1>
-          <p className="animate-fade-up stagger-3 mx-auto mt-6 max-w-xl text-lg text-stone-500">
-            Linya is a warm social journey app. Create measurable journeys from{" "}
-            <strong className="text-stone-700">Beg</strong> to{" "}
-            <strong className="text-stone-700">End</strong>, add Steps along the
-            way, receive Cheers, and see how your lines Intertwine.
+          <p className="animate-fade-up stagger-3 mx-auto mt-6 max-w-xl text-lg text-ink-muted">
+            Linya is a journal for measurable change. Write your line from{" "}
+            <strong className="font-display text-ink">Beg</strong> to{" "}
+            <strong className="font-display text-ink">End</strong>, add Steps
+            along the way, and let others witness your story.
           </p>
           <div className="animate-fade-up stagger-4 mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link href="/home">
               <Button size="lg" className="gap-2 px-8">
-                Start your line
+                Open your journal
                 <ArrowRight className="h-4 w-4" />
               </Button>
             </Link>
             <Link href="/explore">
               <Button variant="secondary" size="lg">
-                Explore Journeys
+                Read other lines
               </Button>
             </Link>
           </div>
         </section>
 
-        <section className="glass-card mx-auto max-w-2xl rounded-3xl p-8 shadow-lg">
-          <p className="mb-2 text-center text-sm text-stone-400">
-            Everyone has their own line
-          </p>
-          <h2 className="mb-6 text-center text-xl font-semibold text-stone-800">
+        <section className="journal-page mx-auto mt-8 max-w-2xl rounded-sm p-8 journal-page-padded shadow-lg">
+          <p className="journal-date mb-2 text-center">Sample entry</p>
+          <h2 className="mb-6 text-center font-display text-xl font-semibold text-ink">
             {demoJourney.icon} {demoJourney.title}
           </h2>
           <JourneyLine
@@ -64,20 +64,20 @@ export default function LandingPage() {
             themeColor={demoJourney.themeColor}
             showBubbles
           />
-          <p className="mt-6 text-center text-sm text-stone-500">
+          <p className="social-muted mt-6 text-center">
             Sometimes our lines intertwine.
           </p>
         </section>
 
-        <section className="mt-20 grid gap-6 sm:grid-cols-3">
+        <section className="mt-12 grid gap-5 sm:grid-cols-3">
           {[
             {
               title: "Journey-first",
               desc: "The Journey is the hero. Progress, Steps, and transformation lead — not clout.",
             },
             {
-              title: "Warm support",
-              desc: "Cheers, not likes. Cheerers, not followers. Thank someone, not tags.",
+              title: "Warm witness",
+              desc: "Others can cheer from the margin — support without stealing the page.",
             },
             {
               title: "Real progress",
@@ -86,12 +86,12 @@ export default function LandingPage() {
           ].map((item) => (
             <div
               key={item.title}
-              className="rounded-2xl border border-white/60 bg-white/50 p-6 backdrop-blur-sm"
+              className="journal-page rounded-sm p-6 journal-page-padded"
             >
-              <h3 className="font-display text-lg font-semibold text-stone-800">
+              <h3 className="font-display text-lg font-semibold text-ink">
                 {item.title}
               </h3>
-              <p className="mt-2 text-sm text-stone-500">{item.desc}</p>
+              <p className="mt-2 text-sm text-ink-muted">{item.desc}</p>
             </div>
           ))}
         </section>

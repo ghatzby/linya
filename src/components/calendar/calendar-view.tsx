@@ -121,7 +121,7 @@ export function CalendarView({ dates }: CalendarViewProps) {
                 <span
                   className={cn(
                     "text-sm font-medium w-7 h-7 flex items-center justify-center rounded-full",
-                    today && "bg-gradient-to-br from-rose-500 to-violet-500 text-white"
+                    today && "bg-gradient-to-br from-accent to-accent-warm text-white"
                   )}
                 >
                   {format(day, "d")}
@@ -177,7 +177,7 @@ export function CalendarView({ dates }: CalendarViewProps) {
                           )}
                         />
                         <div>
-                          <p className="font-medium text-stone-900 group-hover:text-rose-600 transition-colors">
+                          <p className="font-medium text-stone-900 group-hover:text-accent transition-colors">
                             {d.title}
                           </p>
                           {d.recipient && (

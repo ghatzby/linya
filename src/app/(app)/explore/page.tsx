@@ -23,13 +23,13 @@ export default function ExplorePage() {
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-bold text-stone-900">Explore</h1>
-      <p className="mt-1 text-sm text-stone-500">
+      <h1 className="font-display text-2xl font-bold text-ink">Explore</h1>
+      <p className="mt-1 text-sm text-ink-muted">
         Discover inspiring public Journeys.
       </p>
 
       <section className="mt-8">
-        <h2 className="mb-4 font-display text-lg font-semibold text-stone-800">
+        <h2 className="mb-4 font-display text-lg font-semibold text-ink">
           Trending Journeys
         </h2>
         <div className="space-y-4">
@@ -40,7 +40,7 @@ export default function ExplorePage() {
       </section>
 
       <section className="mt-10">
-        <h2 className="mb-4 font-display text-lg font-semibold text-stone-800">
+        <h2 className="mb-4 font-display text-lg font-semibold text-ink">
           Categories
         </h2>
         <div className="flex flex-wrap gap-2">
@@ -53,8 +53,8 @@ export default function ExplorePage() {
               className={cn(
                 "rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
                 selectedCategory === cat
-                  ? "border-amber-300 bg-amber-50 text-amber-800"
-                  : "border-stone-200 bg-white/60 text-stone-600 hover:bg-white"
+                  ? "journal-selected border"
+                  : "border-paper-shadow bg-paper/90 text-ink-muted hover:bg-white"
               )}
             >
               {cat}
@@ -65,7 +65,7 @@ export default function ExplorePage() {
         {selectedCategory && (
           <div className="mt-4 space-y-4">
             {categoryJourneys.length === 0 ? (
-              <p className="text-sm text-stone-400">
+              <p className="text-sm text-ink-faint">
                 No public Journeys in {selectedCategory} yet.
               </p>
             ) : (
@@ -79,7 +79,7 @@ export default function ExplorePage() {
 
       {recentlyCompleted.length > 0 && (
         <section className="mt-10">
-          <h2 className="mb-4 font-display text-lg font-semibold text-stone-800">
+          <h2 className="mb-4 font-display text-lg font-semibold text-ink">
             Recently Completed
           </h2>
           <div className="space-y-4">

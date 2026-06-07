@@ -68,7 +68,7 @@ export function AuthForm({ mode }: AuthFormProps) {
       <div className="w-full max-w-md">
         <div className="flex justify-center mb-8">
           <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-rose-500 to-violet-500 shadow-lg shadow-rose-500/25">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-accent to-accent-warm shadow-lg shadow-black/20">
               <Heart className="h-5 w-5 text-white fill-white" />
             </div>
             <span className="text-xl font-semibold text-stone-900">DateKeeper</span>
@@ -143,14 +143,14 @@ export function AuthForm({ mode }: AuthFormProps) {
               {mode === "login" ? (
                 <>
                   Don&apos;t have an account?{" "}
-                  <Link href="/signup" className="text-rose-600 font-medium hover:underline">
+                  <Link href="/signup" className="text-accent font-medium hover:underline">
                     Sign up
                   </Link>
                 </>
               ) : (
                 <>
                   Already have an account?{" "}
-                  <Link href="/login" className="text-rose-600 font-medium hover:underline">
+                  <Link href="/login" className="text-accent font-medium hover:underline">
                     Log in
                   </Link>
                 </>
